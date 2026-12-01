@@ -11,6 +11,30 @@ public class StringAndArray {
         System.out.println(Arrays.toString(productExceptSelf(nums)));
     }
 
+
+
+
+    /**
+     * <a href="https://leetcode.com/problems/maximum-subarray/?envType=study-plan-v2&envId=top-interview-150">53. Maximum Subarray</a>
+     * Given an integer array nums, find the subarray with the largest sum, and return its sum.
+     * @param nums 1 <= nums.length <= 105
+     * @return
+     */
+    public int maxSubArray(int[] nums) {
+        int result = nums[0];
+        int tmpSum = nums[0];
+        for (int i = 1; i < nums.length; i++) {
+            if (nums[i] + tmpSum > 0) {
+                tmpSum = Math.max(tmpSum + nums[i], nums[i]);
+            } else {
+                tmpSum = nums[i];
+            }
+            result = Math.max(result, tmpSum);
+        }
+
+        return result;
+    }
+
     /**
      * <a href="https://leetcode.com/problems/text-justification/description/?envType=study-plan-v2&envId=top-interview-150">68. Text Justification</a>
      * @param words
