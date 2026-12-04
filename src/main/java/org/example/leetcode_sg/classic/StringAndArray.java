@@ -12,7 +12,27 @@ public class StringAndArray {
     }
 
 
+    /**
+     * https://leetcode.com/problems/maximum-sum-circular-subarray/description/?envType=study-plan-v2&envId=top-interview-150
+     * 918. Maximum Sum Circular Subarray
+     * @param nums
+     * @return
+     */
+    public int maxSubarraySumCircular(int[] nums) {
+        int curMin = nums[0], curMax = nums[0];
+        int minArrSum = curMin, maxArrSum = curMax;
+        int total = nums[0];
+        for (int i = 1; i < nums.length; i++) {
+            int curNum = nums[i];
+            curMin = Math.min(curMin + curNum, curNum);
+            minArrSum = Math.min(minArrSum, curMin);
+            curMax = Math.max(curMax + curNum, curNum);
+            maxArrSum = Math.max(maxArrSum, curMax);
+            total += curNum;
+        }
 
+        return maxArrSum > 0 ? Math.max(total - minArrSum, maxArrSum) : maxArrSum;
+    }
 
     /**
      * <a href="https://leetcode.com/problems/maximum-subarray/?envType=study-plan-v2&envId=top-interview-150">53. Maximum Subarray</a>
