@@ -6,6 +6,41 @@ public class SortAlgo {
 
 
     /**
+     * https://leetcode.com/problems/find-peak-element/?envType=study-plan-v2&envId=top-interview-150
+     * 162. Find Peak Element
+     *
+     * 1 <= nums.length <= 1000
+     * -231 <= nums[i] <= 231 - 1
+     * nums[i] != nums[i + 1] for all valid i.
+     * You must write an algorithm that runs in O(log n) time.
+     */
+    public int findPeakElement(int[] nums) {
+        if (nums.length == 1) {
+            return 0;
+        }
+        int left = 0, right = nums.length - 1;
+        if (nums[left] > nums[left + 1]) {
+            return left;
+        }
+        if (nums[right] > nums[right - 1]) {
+            return right;
+        }
+        left++;
+        right--;
+        while (left <= right) {
+            int mid = left + (right - left) / 2;
+            if (nums[mid] > nums[mid - 1] && nums[mid] > nums[mid + 1]) {
+                return mid;
+            } else if (nums[mid] > nums[mid - 1] && nums[mid] < nums[mid + 1]) {
+                left = mid + 1;
+            } else {
+                right = mid - 1;
+            }
+        }
+        return left;
+    }
+
+    /**
      * https://leetcode.com/problems/search-a-2d-matrix/?envType=study-plan-v2&envId=top-interview-150
      * 74. Search a 2D Matrix
      * @param matrix
