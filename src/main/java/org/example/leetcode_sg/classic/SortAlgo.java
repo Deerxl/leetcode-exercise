@@ -6,6 +6,90 @@ public class SortAlgo {
 
 
     /**
+     * https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/description/?envType=study-plan-v2&envId=top-interview-150
+     * 153. Find Minimum in Rotated Sorted Array
+     * @param nums
+     * @return
+     */
+    public int findMin(int[] nums) {
+        int left = 0, right = nums.length - 1;
+        if (nums[left] <= nums[right]) {
+            return nums[0];
+        }
+
+        int mid = left;
+        while (left <= right) {
+            mid = left + (right - left) / 2;
+            if (mid > 0 && nums[mid] < nums[mid - 1]) {
+                return nums[mid];
+            }
+            if (nums[mid] >= nums[left] && nums[mid] > nums[right]) {
+                left = mid + 1;
+            } else {
+                right = mid - 1;
+            }
+
+        }
+        return -1;
+    }
+
+    /**
+     * https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/description/?envType=study-plan-v2&envId=top-interview-150
+     * 34. Find First and Last Position of Element in Sorted Array
+     * @param nums
+     * @param target
+     * @return
+     */
+    public int[] searchRange(int[] nums, int target) {
+
+        return searchRange(nums, 0, nums.length - 1, target);
+    }
+
+    public int[] searchRange(int[] nums, int left, int right, int target) {
+        int mid = 0;
+        int point1 = -1, point2 = -1;
+        while (left <= right) {
+            mid = left + (right - left) / 2;
+            if (nums[mid] == target) {
+                point1 = mid;
+                point2 = mid;
+
+                int i = left, j = mid - 1, tmpMid = i;
+                while (i <= j) {
+                    tmpMid = i + (j - i) / 2;
+                    if (nums[tmpMid] == target) {
+                        point1 = tmpMid;
+                        j = tmpMid - 1;
+                    } else {
+                        i = tmpMid + 1;
+                    }
+                }
+
+                i = mid + 1;
+                j = right;
+                tmpMid = i;
+                while (i <= j) {
+                    tmpMid = i + (j - i) / 2;
+                    if (nums[tmpMid] == target) {
+                        point2 = tmpMid;
+                        i = tmpMid + 1;
+                    } else {
+                        j = tmpMid - 1;
+                    }
+                }
+
+                break;
+            } else if (nums[mid] < target) {
+                left = mid + 1;
+            } else {
+                right = mid - 1;
+            }
+        }
+        return new int[]{point1, point2};
+    }
+
+
+    /**
      * https://leetcode.com/problems/search-in-rotated-sorted-array/?envType=study-plan-v2&envId=top-interview-150
      * 33. Search in Rotated Sorted Array
      * @param nums 1 <= nums.length <= 5000
