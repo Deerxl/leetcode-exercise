@@ -6,6 +6,40 @@ public class SortAlgo {
 
 
     /**
+     * https://leetcode.com/problems/search-in-rotated-sorted-array/?envType=study-plan-v2&envId=top-interview-150
+     * 33. Search in Rotated Sorted Array
+     * @param nums 1 <= nums.length <= 5000
+     * -104 <= nums[i] <= 104
+     * All values of nums are unique.
+     * @param target
+     * @return
+     */
+    public int search(int[] nums, int target) {
+        int left = 0, right = nums.length - 1;
+        while (left <= right) {
+            int mid = left + (right - left) / 2;
+            if (nums[mid] == target) {
+                return mid;
+            }
+            if (nums[left] <= nums[mid]) {
+                if (target < nums[mid] && target >= nums[left]) {
+                    right = mid - 1;
+                } else {
+                    left = mid + 1;
+                }
+            } else {
+                if (target > nums[mid] && target <= nums[right]) {
+                    left = mid + 1;
+                } else {
+                    right = mid - 1;
+                }
+            }
+        }
+        return -1;
+    }
+
+
+    /**
      * https://leetcode.com/problems/find-peak-element/?envType=study-plan-v2&envId=top-interview-150
      * 162. Find Peak Element
      *
