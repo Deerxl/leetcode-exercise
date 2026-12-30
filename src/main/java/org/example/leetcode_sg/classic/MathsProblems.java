@@ -1,10 +1,54 @@
 package org.example.leetcode_sg.classic;
 
+import java.util.HashMap;
+import java.util.Map;
+import java.util.TreeMap;
+
 public class MathsProblems {
 
     public static void main(String[] args) {
         System.out.println(mySqrt(8));
     }
+
+    /**
+     * <a href="https://leetcode.com/problems/max-points-on-a-line/?envType=study-plan-v2&envId=top-interview-150">149. Max Points on a Line</a>
+     * Given an array of points where points[i] = [xi, yi] represents a point on the X-Y plane, return the maximum number of points that lie on the same straight line.
+     * @param points 1 <= points.length <= 300
+     * points[i].length == 2
+     * -104 <= xi, yi <= 104
+     * All the points are unique.
+     *                points = [[1,1],[3,2],[5,3],[4,1],[2,3],[1,4]]
+     * @return
+     */
+    public int maxPoints(int[][] points) {
+        Map<String, Integer> map = new HashMap<>();
+        int result = 0;
+        for (int i = 0; i < points.length; i++) {
+            map.clear();
+            int curMaxResult = 0;
+            for (int j = i + 1; j < points.length; j++) {
+                int x = points[i][0] - points[j][0];
+                int y = points[i][1] - points[j][1];
+                int gcd = findGcd(x, y);
+                String key = x / gcd + "_" + y / gcd;
+                int tmpResult = map.getOrDefault(key, 0) + 1;
+                map.put(key, tmpResult);
+                curMaxResult = Math.max(curMaxResult, tmpResult);
+            }
+            result = Math.max(result, curMaxResult + 1);
+        }
+        return result;
+    }
+
+    int findGcd(int x, int y) {
+        while (y != 0) {
+            int tmp = y;
+            y = x % y;
+            x = tmp;
+        }
+        return x;
+    }
+
 
 
     /**
