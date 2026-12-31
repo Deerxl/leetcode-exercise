@@ -6,6 +6,49 @@ import java.util.List;
 
 public class TwoPointers {
 
+
+    /**
+     * <a href="https://leetcode.com/problems/longest-palindromic-substring/?envType=study-plan-v2&envId=top-interview-150">5. Longest Palindromic Substring</a>
+     *
+     * @param s 1 <= s.length <= 1000
+     * @return
+     */
+    public String longestPalindrome(String s) {
+        String result = "";
+
+        String tmpResultOdd = "";
+        String tmpResultEven = "";
+        for (int i = 0; i < s.length(); i++) {
+            tmpResultOdd = findSameBothSides(s, i - 1, i + 1);
+            if (i < s.length() - 1 && s.charAt(i) == s.charAt(i + 1)) {
+                tmpResultEven = findSameBothSides(s, i - 1, i + 2);
+            }
+            if (tmpResultOdd.length() > result.length()) {
+                result = tmpResultOdd;
+            }
+            if (tmpResultEven.length() > result.length()) {
+                result = tmpResultEven;
+            }
+        }
+        return result;
+    }
+
+
+    String findSameBothSides(String s, int left, int right) {
+        while (left >= 0 && right < s.length()) {
+            if (s.charAt(left) == s.charAt(right)) {
+                left--;
+                right++;
+            } else {
+                break;
+            }
+        }
+        if (left + 1 <= right - 1) {
+            return s.substring(left + 1, right);
+        }
+        return "";
+    }
+
     /**
      * <a href="https://leetcode.com/problems/happy-number/?envType=study-plan-v2&envId=top-interview-150">202. Happy Number</a>
      * @param n
